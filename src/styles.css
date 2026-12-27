@@ -32,6 +32,15 @@
  */
 
 @theme inline {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-red: var(--brand-red);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-cream: var(--cream);
+  --color-whatsapp: var(--whatsapp);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -75,39 +84,50 @@
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 1rem;
   --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.21 0.035 30);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.21 0.035 30);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --primary: oklch(0.58 0.235 28);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.965 0.025 70);
+  --secondary-foreground: oklch(0.3 0.06 35);
+  --muted: oklch(0.97 0.012 60);
+  --muted-foreground: oklch(0.47 0.035 40);
+  --accent: oklch(0.94 0.06 65);
+  --accent-foreground: oklch(0.3 0.08 35);
+  --destructive: oklch(0.5 0.22 20);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.91 0.025 60);
+  --input: oklch(0.86 0.03 60);
+  --ring: oklch(0.7 0.19 48);
+  --brand-orange: oklch(0.74 0.185 55);
+  --brand-red: oklch(0.58 0.235 28);
+  --brand-yellow: oklch(0.86 0.16 85);
+  --ink: oklch(0.2 0.04 30);
+  --ink-foreground: oklch(0.98 0.01 70);
+  --cream: oklch(0.975 0.02 75);
+  --whatsapp: oklch(0.6 0.17 150);
+  --gradient-prisma: linear-gradient(120deg, var(--brand-yellow) 0%, var(--brand-orange) 38%, var(--brand-red) 100%);
+  --gradient-hot: linear-gradient(135deg, oklch(0.63 0.215 42), var(--brand-red));
+  --shadow-pop: 0 24px 60px -24px color-mix(in oklab, var(--brand-red) 55%, transparent);
+  --shadow-soft: 0 12px 32px -18px color-mix(in oklab, var(--ink) 35%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --sidebar: oklch(0.975 0.02 75);
+  --sidebar-foreground: oklch(0.21 0.035 30);
+  --sidebar-primary: oklch(0.58 0.235 28);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.94 0.06 65);
+  --sidebar-accent-foreground: oklch(0.3 0.08 35);
+  --sidebar-border: oklch(0.91 0.025 60);
+  --sidebar-ring: oklch(0.7 0.19 48);
 }
 
 .dark {
@@ -151,8 +171,157 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+}
+
+@utility bg-prisma {
+  background-image: var(--gradient-prisma);
+}
+
+@utility bg-hot {
+  background-image: var(--gradient-hot);
+}
+
+@utility text-prisma {
+  background-image: var(--gradient-hot);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility shadow-pop {
+  box-shadow: var(--shadow-pop);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* Cartões que viram (cases de sucesso) */
+@utility flip-card {
+  perspective: 1200px;
+}
+
+@utility flip-inner {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@utility flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+@utility flip-back {
+  transform: rotateY(180deg);
+}
+
+.flip-card:hover .flip-inner,
+.flip-card:focus-visible .flip-inner,
+.flip-card[data-flipped="true"] .flip-inner {
+  transform: rotateY(180deg);
+}
+
+/* Tela de carregamento: some sozinha, sem depender de script */
+@keyframes splash-out {
+  0%,
+  70% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes splash-beam {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes splash-spin {
+  0% {
+    transform: rotate(-12deg) scale(0.85);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.splash {
+  animation: splash-out 1.6s ease forwards;
+}
+
+.splash-mark {
+  animation: splash-spin 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.splash-beam {
+  transform-origin: left center;
+  animation: splash-beam 1s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .splash {
+    animation-duration: 0.4s;
+  }
+  .splash-mark,
+  .splash-beam,
+  .animate-rise {
+    animation: none;
+  }
+  .flip-inner {
+    transition: none;
   }
 }
