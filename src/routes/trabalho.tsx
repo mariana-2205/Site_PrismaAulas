@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, RotateCw } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight } from "lucide-react";
 
+import { FlipCard } from "@/components/site/FlipCard";
 import { Eyebrow, PageHero } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
 import { cases, method } from "@/lib/site";
@@ -24,28 +24,21 @@ export const Route = createFileRoute("/trabalho")({
 });
 
 function CaseCard({ item }: { item: (typeof cases)[number] }) {
-  const [flipped, setFlipped] = useState(false);
   return (
-    <button
-      type="button"
-      onClick={() => setFlipped((f) => !f)}
-      data-flipped={flipped}
-      aria-pressed={flipped}
-      aria-label={`Case de ${item.name}, ${item.subject}. Toque para ${flipped ? "voltar" : "ver o resultado"}.`}
-      className="flip-card h-80 w-full cursor-pointer rounded-3xl text-left focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-hidden"
-    >
-      <div className="flip-inner">
-        <div className="flip-face flex flex-col justify-between rounded-3xl border border-border bg-card p-7">
-          <div>
-            <p className="text-sm font-bold tracking-wide text-primary uppercase">{item.subject}</p>
-            <p className="mt-3 font-display text-4xl font-extrabold">{item.name}</p>
-            <p className="mt-1 text-muted-foreground">{item.grade}</p>
-          </div>
-          <p className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-            <RotateCw className="size-4" aria-hidden="true" /> Passe o mouse para virar
-          </p>
+    <FlipCard
+      label={`Case de ${item.name}, ${item.subject}`}
+      className="h-80"
+      frontClassName="border border-border bg-card"
+      backClassName="justify-between"
+      front={
+        <div>
+          <p className="text-sm font-bold tracking-wide text-primary uppercase">{item.subject}</p>
+          <p className="mt-3 font-display text-4xl font-extrabold">{item.name}</p>
+          <p className="mt-1 text-muted-foreground">{item.grade}</p>
         </div>
-        <div className="flip-face flip-back flex flex-col justify-between rounded-3xl bg-hot p-7 text-primary-foreground">
+      }
+      back={
+        <>
           <div className="grid grid-cols-2 gap-4">
             <div>
               <p className="text-xs font-bold tracking-wide uppercase">Antes</p>
@@ -57,9 +50,9 @@ function CaseCard({ item }: { item: (typeof cases)[number] }) {
             </div>
           </div>
           <p className="text-base font-medium">{item.story}</p>
-        </div>
-      </div>
-    </button>
+        </>
+      }
+    />
   );
 }
 

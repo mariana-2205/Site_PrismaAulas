@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Atom, BookOpenCheck, Check, Compass, Eye, HeartHandshake, RotateCw, Sigma, type LucideIcon } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight, Atom, BookOpenCheck, Check, Compass, Eye, HeartHandshake, Sigma, type LucideIcon } from "lucide-react";
 
 import portrait from "@/assets/henrique.jpg.asset.json";
 import { Counter } from "@/components/site/Counter";
+import { FlipCard } from "@/components/site/FlipCard";
 import { PostCard } from "@/components/site/PostCard";
 import { Eyebrow } from "@/components/site/Section";
 import { Testimonials } from "@/components/site/Testimonials";
@@ -46,34 +46,27 @@ const history = [
 ] as const;
 
 function MvvCard({ title, text, Icon }: { title: string; text: string; Icon: LucideIcon }) {
-  const [flipped, setFlipped] = useState(false);
   return (
-    <button
-      type="button"
-      onClick={() => setFlipped((f) => !f)}
-      data-flipped={flipped}
-      aria-pressed={flipped}
-      aria-label={`${title}. Toque para ${flipped ? "voltar" : "ler"}.`}
-      className="flip-card h-72 w-full cursor-pointer rounded-3xl text-left focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-hidden"
-    >
-      <div className="flip-inner">
-        <div className="flip-face flex flex-col justify-between rounded-3xl border border-ink-foreground/15 bg-ink-foreground/5 p-8">
-          <div>
-            <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-hot">
-              <Icon className="size-7" aria-hidden="true" />
-            </span>
-            <h3 className="mt-6 text-3xl font-extrabold">{title}</h3>
-          </div>
-          <p className="inline-flex items-center gap-2 text-sm font-semibold text-ink-foreground/70">
-            <RotateCw className="size-4" aria-hidden="true" /> Passe o mouse para virar
-          </p>
+    <FlipCard
+      label={title}
+      className="h-72"
+      frontClassName="border border-ink-foreground/15 bg-ink-foreground/5"
+      backClassName="justify-center gap-3"
+      front={
+        <div>
+          <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-hot">
+            <Icon className="size-7" aria-hidden="true" />
+          </span>
+          <h3 className="mt-6 text-3xl font-extrabold">{title}</h3>
         </div>
-        <div className="flip-face flip-back flex flex-col justify-center gap-3 rounded-3xl bg-hot p-8 text-primary-foreground">
+      }
+      back={
+        <>
           <p className="text-sm font-bold tracking-wide uppercase">{title}</p>
           <p className="font-display text-xl leading-snug font-semibold">{text}</p>
-        </div>
-      </div>
-    </button>
+        </>
+      }
+    />
   );
 }
 

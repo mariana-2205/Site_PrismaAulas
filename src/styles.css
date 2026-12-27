@@ -238,14 +238,13 @@
   position: absolute;
   inset: 0;
   backface-visibility: hidden;
+  transform: rotateY(0deg);
 }
 
 @utility flip-back {
   transform: rotateY(180deg);
 }
 
-.flip-card:hover .flip-inner,
-.flip-card:focus-visible .flip-inner,
 .flip-card[data-flipped="true"] .flip-inner {
   transform: rotateY(180deg);
 }
