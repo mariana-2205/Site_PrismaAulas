@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Site content (contacts, services, FAQ, slots, books) lives in `src/lib/site.ts` and blog posts in `src/lib/posts.ts`; pages read from there. Why: one place to swap sample content for the client's real content.
+- Every public form uses `RequestForm` + `submitContact` (`src/lib/contact.functions.ts`), which stores a row in `contact_submissions` and then calls `notifyOwner`. Why: no form may exist without a stored submission.
+- The student area lives under `src/routes/_authenticated/` and reads `contact_submissions` from the browser client; RLS limits rows to the signed-in user's email. Why: requests are made without an account and matched by email later.
+- Shared header, footer, splash screen and WhatsApp button render in `src/routes/__root.tsx`. Why: they must appear on every page.
