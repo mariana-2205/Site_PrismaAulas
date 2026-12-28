@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import portrait from "@/assets/henrique.jpg.asset.json";
+import portrait from "@/assets/quadro-formulas.jpg.asset.json";
 import { PostCard } from "@/components/site/PostCard";
 import { Eyebrow } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
@@ -28,7 +28,7 @@ function AutorPage() {
         <div className="container-site grid items-center gap-10 py-16 md:grid-cols-[18rem_1fr]">
           <img
             src={portrait.url}
-            alt="Professor Henrique Valença no estúdio"
+            alt="Quadro de sala de aula coberto de fórmulas escritas a giz"
             width={1152}
             height={1440}
             fetchPriority="high"

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Atom, BookOpenCheck, Check, Compass, Eye, HeartHandshake, Sigma, type LucideIcon } from "lucide-react";
 
-import portrait from "@/assets/henrique.jpg.asset.json";
+import portrait from "@/assets/quadro-formulas.jpg.asset.json";
 import { Counter } from "@/components/site/Counter";
 import { FlipCard } from "@/components/site/FlipCard";
 import { PostCard } from "@/components/site/PostCard";
@@ -112,7 +112,7 @@ function Index() {
             <div aria-hidden="true" className="absolute -top-5 -right-5 h-full w-full rounded-[2.5rem] bg-hot" />
             <img
               src={portrait.url}
-              alt="Professor Henrique Valença no estúdio, diante do quadro com fórmulas"
+              alt="Quadro de sala de aula coberto de fórmulas escritas a giz"
               width={1152}
               height={1440}
               fetchPriority="high"

@@ -1,7 +1,7 @@
-import cover1 from "@/assets/blog-1.jpg.asset.json";
-import cover2 from "@/assets/blog-2.jpg.asset.json";
-import cover3 from "@/assets/blog-3.jpg.asset.json";
-import cover4 from "@/assets/blog-4.jpg.asset.json";
+import cover1 from "@/assets/caderno-algebra.jpg.asset.json";
+import cover2 from "@/assets/prisma-luz.jpg.asset.json";
+import cover3 from "@/assets/agenda-mensal.jpg.asset.json";
+import cover4 from "@/assets/fones-notebook.jpg.asset.json";
 
 export type Post = {
   slug: string;
@@ -22,7 +22,7 @@ export const posts: Post[] = [
     date: "2026-12-14",
     readingMinutes: 4,
     cover: cover1.url,
-    coverAlt: "Caderno com contas de álgebra, lápis e calculadora sobre a mesa",
+    coverAlt: "Folha de caderno com contas de álgebra ao lado de uma calculadora científica",
     body: [
       { text: "Decorar funciona até a prova mudar o enunciado. Quando o aluno entende a ideia por trás da fórmula, ele consegue reconstruí-la e aplicá-la em situações novas." },
       { heading: "Comece pelo problema", text: "Antes de olhar a fórmula, tente resolver um caso simples com números pequenos. A regra aparece como um atalho para algo que você já fez à mão." },
@@ -37,7 +37,7 @@ export const posts: Post[] = [
     date: "2026-11-23",
     readingMinutes: 5,
     cover: cover2.url,
-    coverAlt: "Prisma de vidro separando um feixe de luz em raios alaranjados",
+    coverAlt: "Prisma de vidro separando um feixe de luz branca nas cores do arco-íris",
     body: [
       { text: "A luz branca é a mistura de várias cores. Quando ela muda de meio, do ar para o vidro, por exemplo, sua velocidade muda e o feixe desvia. Esse desvio é a refração." },
       { heading: "Cada cor desvia um pouco diferente", text: "O vidro desvia mais o violeta do que o vermelho. Como o prisma tem faces inclinadas, a diferença se acumula e as cores saem separadas." },
@@ -51,7 +51,7 @@ export const posts: Post[] = [
     date: "2026-11-02",
     readingMinutes: 3,
     cover: cover3.url,
-    coverAlt: "Planner semanal com lembretes coloridos e uma xícara de café",
+    coverAlt: "Agenda mensal aberta sobre a mesa",
     body: [
       { text: "Rotina boa é a que o aluno consegue manter. Vale mais um plano modesto cumprido do que uma agenda perfeita abandonada na segunda semana." },
       { heading: "Três blocos por dia", text: "Tarefa da escola, revisão do que foi visto na aula e um pouco de exercícios da matéria mais difícil. Cada bloco com início e fim definidos." },
@@ -65,7 +65,7 @@ export const posts: Post[] = [
     date: "2026-10-12",
     readingMinutes: 4,
     cover: cover4.url,
-    coverAlt: "Notebook em videochamada ao lado de caderno e fones de ouvido",
+    coverAlt: "Fones de ouvido apoiados sobre o teclado de um notebook",
     body: [
       { text: "A aula online funciona quando o aluno participa. O formato exige um bom quadro, material organizado e pausas para o aluno resolver junto." },
       { heading: "Ambiente preparado", text: "Mesa livre, caderno aberto e celular longe. Pequenos ajustes mudam a atenção durante a aula." },
