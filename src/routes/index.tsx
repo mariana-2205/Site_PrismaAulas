@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Atom, BookOpenCheck, Check, Compass, Eye, HeartHandshake, Sigma, type LucideIcon } from "lucide-react";
 
-import portrait from "@/assets/professor.jpg.asset.json";
+import portrait from "@/assets/professor-retrato.jpg.asset.json";
 import { Counter } from "@/components/site/Counter";
 import { FlipCard } from "@/components/site/FlipCard";
 import { PostCard } from "@/components/site/PostCard";
@@ -113,8 +113,8 @@ function Index() {
             <img
               src={portrait.url}
               alt="Professor Henrique Valença sorrindo à mesa, com o notebook e uma caneca"
-              width={856}
-              height={1068}
+              width={886}
+              height={1108}
               fetchPriority="high"
               className="relative aspect-[4/5] w-full rounded-[2.5rem] object-cover shadow-pop"
             />

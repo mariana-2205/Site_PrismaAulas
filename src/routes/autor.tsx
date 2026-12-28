@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import portrait from "@/assets/professor.jpg.asset.json";
+import portrait from "@/assets/professor-retrato.jpg.asset.json";
 import { PostCard } from "@/components/site/PostCard";
 import { Eyebrow } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
@@ -29,8 +29,8 @@ function AutorPage() {
           <img
             src={portrait.url}
             alt="Professor Henrique Valença sorrindo à mesa, com o notebook e uma caneca"
-            width={856}
-            height={1068}
+            width={886}
+            height={1108}
             fetchPriority="high"
             className="aspect-[4/5] w-full max-w-72 rounded-[2rem] object-cover shadow-pop"
           />
