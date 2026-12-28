@@ -39,8 +39,8 @@ const serviceIcons = [Sigma, Atom, BookOpenCheck] as const;
 const mvvIcons = [Compass, Eye, HeartHandshake] as const;
 
 const history = [
-  { year: "2018", text: "Primeiras aulas particulares de matemática, ainda durante a graduação." },
-  { year: "2020", text: "As aulas vão para o online e a física entra de vez na grade." },
+  { year: "2018", text: "Professor de matemática e física da rede pública, dava aula no Colégio Militar Tiradentes II, no Maranhão." },
+  { year: "2020", text: "Com a pandemia, decidiu migrar para o online, com aulas particulares." },
   { year: "2022", text: "Nasce a Prisma Aulas, com estúdio próprio para as aulas a distância." },
   { year: "Hoje", text: "Matemática, física e acompanhamento escolar para alunos de várias cidades." },
 ] as const;
