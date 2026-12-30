@@ -24,12 +24,13 @@ export const Route = createFileRoute("/trabalho")({
 });
 
 function CaseCard({ item }: { item: (typeof cases)[number] }) {
+  const isLong = item.before.length > 6 || item.after.length > 6;
   return (
     <FlipCard
       label={`Case de ${item.name}, ${item.subject}`}
       className="h-80"
-      frontClassName="border border-border bg-card"
-      backClassName="justify-between"
+      frontClassName="border border-border bg-card p-6"
+      backClassName="justify-between gap-4 p-6"
       front={
         <div>
           <p className="text-sm font-bold tracking-wide text-primary uppercase">{item.subject}</p>
@@ -39,17 +40,30 @@ function CaseCard({ item }: { item: (typeof cases)[number] }) {
       }
       back={
         <>
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <p className="text-xs font-bold tracking-wide uppercase">Antes</p>
-              <p className="font-display text-2xl font-extrabold">{item.before}</p>
+          {isLong ? (
+            <div className="grid gap-2.5">
+              <div className="min-w-0 rounded-2xl bg-ink-foreground/12 px-4 py-2.5">
+                <p className="text-[11px] font-bold tracking-wider uppercase opacity-80">Antes</p>
+                <p className="font-display text-lg leading-tight font-extrabold break-words">{item.before}</p>
+              </div>
+              <div className="min-w-0 rounded-2xl bg-ink-foreground/12 px-4 py-2.5">
+                <p className="text-[11px] font-bold tracking-wider text-brand-yellow uppercase">Depois</p>
+                <p className="font-display text-lg leading-tight font-extrabold break-words">{item.after}</p>
+              </div>
             </div>
-            <div>
-              <p className="text-xs font-bold tracking-wide uppercase">Depois</p>
-              <p className="font-display text-2xl font-extrabold">{item.after}</p>
+          ) : (
+            <div className="grid grid-cols-2 gap-3">
+              <div className="min-w-0 rounded-2xl bg-ink-foreground/12 px-3 py-3">
+                <p className="text-[11px] font-bold tracking-wider uppercase opacity-80">Antes</p>
+                <p className="font-display text-2xl leading-tight font-extrabold tabular-nums">{item.before}</p>
+              </div>
+              <div className="min-w-0 rounded-2xl bg-ink-foreground/12 px-3 py-3">
+                <p className="text-[11px] font-bold tracking-wider text-brand-yellow uppercase">Depois</p>
+                <p className="font-display text-2xl leading-tight font-extrabold tabular-nums">{item.after}</p>
+              </div>
             </div>
-          </div>
-          <p className="text-base font-medium">{item.story}</p>
+          )}
+          <p className="text-sm leading-relaxed font-medium">{item.story}</p>
         </>
       }
     />
