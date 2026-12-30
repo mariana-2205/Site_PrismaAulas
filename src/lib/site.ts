@@ -12,9 +12,7 @@ export const site = {
   youtube: "https://www.youtube.com/",
 } as const;
 
-export const whatsappUrl = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(
-  "Olá! Quero agendar uma aula experimental na Prisma Aulas.",
-)}`;
+export const whatsappUrl = "https://web.whatsapp.com/";
 
 export const navItems = [
   { to: "/", label: "Início" },
@@ -65,7 +63,7 @@ export const mvv = [
 
 export const testimonials = [
   {
-    name: "Mariana S.",
+    name: "Camila S.",
     role: "Aluna do 2º ano do ensino médio",
     text: "Eu travava em toda prova de física. Com o Henrique entendi o porquê das fórmulas e parei de decorar.",
   },
@@ -111,7 +109,7 @@ export const faqs = [
 
 export const cases = [
   {
-    name: "Mariana",
+    name: "Camila",
     grade: "2º ano do ensino médio",
     subject: "Física",
     before: "4,5",

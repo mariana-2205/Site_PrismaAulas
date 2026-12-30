@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Atom, BookOpenCheck, Check, Compass, Eye, HeartHandshake, Sigma, type LucideIcon } from "lucide-react";
 
-import portrait from "@/assets/professor-retrato.jpg.asset.json";
 import { Counter } from "@/components/site/Counter";
 import { FlipCard } from "@/components/site/FlipCard";
 import { PostCard } from "@/components/site/PostCard";
@@ -70,6 +69,83 @@ function MvvCard({ title, text, Icon }: { title: string; text: string; Icon: Luc
   );
 }
 
+function ServiceCard({
+  index,
+  title,
+  text,
+  topics,
+  Icon,
+}: {
+  index: number;
+  title: string;
+  text: string;
+  topics: readonly string[];
+  Icon: LucideIcon;
+}) {
+  const num = String(index + 1).padStart(2, "0");
+  return (
+    <FlipCard
+      label={title}
+      className="h-[23rem] md:h-[26rem] lg:h-[23rem]"
+      frontClassName="border border-border bg-card p-7 shadow-soft"
+      backClassName="justify-between gap-4 p-7 shadow-pop"
+      front={
+        <>
+          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-prisma" />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-10 -bottom-12 size-44 bg-prisma opacity-15 [clip-path:polygon(50%_0,100%_100%,0_100%)]"
+          />
+          <div className="relative z-10 flex flex-col">
+            <div className="flex items-start justify-between gap-4">
+              <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-hot text-primary-foreground shadow-soft">
+                <Icon className="size-7" aria-hidden="true" />
+              </span>
+              <span className="font-display text-5xl leading-none font-extrabold text-primary/15 tabular-nums">
+                {num}
+              </span>
+            </div>
+            <h3 className="mt-6 text-2xl font-extrabold tracking-tight lg:text-[1.75rem]">{title}</h3>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {topics.map((t) => (
+                <li
+                  key={t}
+                  className="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-secondary-foreground"
+                >
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <span aria-hidden="true" className="relative z-10 mt-auto mb-3 h-px w-full bg-border" />
+        </>
+      }
+      back={
+        <>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-12 -bottom-14 size-48 bg-ink-foreground/10 [clip-path:polygon(50%_0,100%_100%,0_100%)]"
+          />
+          <div className="relative z-10">
+            <p className="text-xs font-extrabold tracking-[0.18em] text-brand-yellow uppercase">
+              {num} · {title}
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-primary-foreground/95 md:text-sm lg:text-base">{text}</p>
+          </div>
+          <ul className="relative z-10 grid gap-2 text-sm font-semibold">
+            {topics.map((t) => (
+              <li key={t} className="inline-flex items-center gap-2.5 rounded-xl bg-ink-foreground/12 px-3 py-2">
+                <Check className="size-4 shrink-0 text-brand-yellow" aria-hidden="true" />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </>
+      }
+    />
+  );
+}
+
 function Index() {
   return (
     <>
@@ -111,10 +187,10 @@ function Index() {
           <div className="relative mx-auto w-full max-w-md lg:max-w-none">
             <div aria-hidden="true" className="absolute -top-5 -right-5 h-full w-full rounded-[2.5rem] bg-hot" />
             <img
-              src={portrait.url}
+              src="/images/professor-retrato.jpg"
               alt="Professor Henrique Valença sorrindo à mesa, com o notebook e uma caneca"
-              width={886}
-              height={1108}
+              width={554}
+              height={554}
               fetchPriority="high"
               className="relative aspect-[4/5] w-full rounded-[2.5rem] object-cover shadow-pop"
             />
@@ -192,29 +268,16 @@ function Index() {
         <Eyebrow>Serviços</Eyebrow>
         <h2 className="mt-4 max-w-2xl text-4xl font-extrabold sm:text-5xl">Três frentes, um mesmo método.</h2>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {services.map((s, i) => {
-            const Icon = serviceIcons[i] ?? Sigma;
-            return (
-              <article
-                key={s.title}
-                className="group flex flex-col rounded-3xl border border-border bg-card p-8 transition-all hover:-translate-y-1 hover:border-primary hover:shadow-pop"
-              >
-                <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-accent text-primary transition-colors group-hover:bg-hot group-hover:text-primary-foreground">
-                  <Icon className="size-7" aria-hidden="true" />
-                </span>
-                <h3 className="mt-6 text-2xl font-bold">{s.title}</h3>
-                <p className="mt-3 text-muted-foreground">{s.text}</p>
-                <ul className="mt-5 grid gap-2 text-sm font-semibold">
-                  {s.topics.map((t) => (
-                    <li key={t} className="inline-flex items-center gap-2">
-                      <Check className="size-4 text-primary" aria-hidden="true" />
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            );
-          })}
+          {services.map((s, i) => (
+            <ServiceCard
+              key={s.title}
+              index={i}
+              title={s.title}
+              text={s.text}
+              topics={s.topics}
+              Icon={serviceIcons[i] ?? Sigma}
+            />
+          ))}
         </div>
       </section>
 

@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import portrait from "@/assets/professor-retrato.jpg.asset.json";
 import { PostCard } from "@/components/site/PostCard";
 import { Eyebrow } from "@/components/site/Section";
 import { Button } from "@/components/ui/button";
@@ -27,10 +26,10 @@ function AutorPage() {
       <section className="bg-cream">
         <div className="container-site grid items-center gap-10 py-16 md:grid-cols-[18rem_1fr]">
           <img
-            src={portrait.url}
+            src="/images/professor-retrato.jpg"
             alt="Professor Henrique Valença sorrindo à mesa, com o notebook e uma caneca"
-            width={886}
-            height={1108}
+            width={554}
+            height={554}
             fetchPriority="high"
             className="aspect-[4/5] w-full max-w-72 rounded-[2rem] object-cover shadow-pop"
           />

@@ -1,8 +1,3 @@
-import cover1 from "@/assets/caderno-algebra.jpg.asset.json";
-import cover2 from "@/assets/prisma-luz.jpg.asset.json";
-import cover3 from "@/assets/agenda-mensal.jpg.asset.json";
-import cover4 from "@/assets/fones-notebook.jpg.asset.json";
-
 export type Post = {
   slug: string;
   title: string;
@@ -21,8 +16,8 @@ export const posts: Post[] = [
     excerpt: "Entender de onde vem cada fórmula economiza tempo e evita o branco na hora da prova.",
     date: "2026-12-14",
     readingMinutes: 4,
-    cover: cover1.url,
-    coverAlt: "Folha de caderno com contas de álgebra ao lado de uma calculadora científica",
+    cover: "/images/caderno-algebra.webp",
+    coverAlt: "Calculadora e caneta sobre folha quadriculada de caderno com anotações",
     body: [
       { text: "Decorar funciona até a prova mudar o enunciado. Quando o aluno entende a ideia por trás da fórmula, ele consegue reconstruí-la e aplicá-la em situações novas." },
       { heading: "Comece pelo problema", text: "Antes de olhar a fórmula, tente resolver um caso simples com números pequenos. A regra aparece como um atalho para algo que você já fez à mão." },
@@ -36,8 +31,8 @@ export const posts: Post[] = [
     excerpt: "A refração explica o arco-íris, as lentes dos óculos e o nome da nossa escola.",
     date: "2026-11-23",
     readingMinutes: 5,
-    cover: cover2.url,
-    coverAlt: "Prisma de vidro separando um feixe de luz branca nas cores do arco-íris",
+    cover: "/images/prisma-luz.webp",
+    coverAlt: "Espectro de cores do arco-íris projetado pela dispersão da luz",
     body: [
       { text: "A luz branca é a mistura de várias cores. Quando ela muda de meio, do ar para o vidro, por exemplo, sua velocidade muda e o feixe desvia. Esse desvio é a refração." },
       { heading: "Cada cor desvia um pouco diferente", text: "O vidro desvia mais o violeta do que o vermelho. Como o prisma tem faces inclinadas, a diferença se acumula e as cores saem separadas." },
@@ -50,7 +45,7 @@ export const posts: Post[] = [
     excerpt: "Um plano simples para organizar tarefas, revisões e descanso sem sobrecarregar.",
     date: "2026-11-02",
     readingMinutes: 3,
-    cover: cover3.url,
+    cover: "/images/agenda-mensal.webp",
     coverAlt: "Agenda mensal aberta sobre a mesa",
     body: [
       { text: "Rotina boa é a que o aluno consegue manter. Vale mais um plano modesto cumprido do que uma agenda perfeita abandonada na segunda semana." },
@@ -64,8 +59,8 @@ export const posts: Post[] = [
     excerpt: "Câmera, quadro e participação: o que observar para a aula a distância funcionar.",
     date: "2026-10-12",
     readingMinutes: 4,
-    cover: cover4.url,
-    coverAlt: "Fones de ouvido apoiados sobre o teclado de um notebook",
+    cover: "/images/fones-notebook.jpg",
+    coverAlt: "Notebook aberto sobre mesa de madeira ao lado de fones de ouvido e caderno de anotações",
     body: [
       { text: "A aula online funciona quando o aluno participa. O formato exige um bom quadro, material organizado e pausas para o aluno resolver junto." },
       { heading: "Ambiente preparado", text: "Mesa livre, caderno aberto e celular longe. Pequenos ajustes mudam a atenção durante a aula." },
